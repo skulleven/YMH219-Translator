@@ -49,17 +49,17 @@ namespace Translator
             string translateLangString = null;
             if(sourceLang.SelectedIndex == -1)
             {
-                MessageBox.Show("Please select a source language.");
+                MessageBox.Show("Lütfen kaynak dil seçin.");
                 return;
             }
             if (translateLang.SelectedIndex == -1)
             {
-                MessageBox.Show("Please select a target language.");
+                MessageBox.Show("Lütfen çevirilecek dili seçin.");
                 return;
             }
             if(string.IsNullOrWhiteSpace(sourceTextBox.Text))
             {
-                MessageBox.Show("Please enter text to translate.");
+                MessageBox.Show("Lütfen metin girin.");
                 return;
             }
             sourceLangString = GetLanguageCode(sourceLang.SelectedIndex);
@@ -67,7 +67,7 @@ namespace Translator
 
             if (sourceLangString == null || translateLangString == null)
             {
-                MessageBox.Show("An error occurred while processing the languages.");
+                MessageBox.Show("Dilleri işlerken bir hata oluştu.");
                 return;
             }
             
