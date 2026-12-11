@@ -28,60 +28,62 @@
         /// </summary>
         private void InitializeComponent()
         {
-            richTextBox1 = new RichTextBox();
-            richTextBox2 = new RichTextBox();
-            label1 = new Label();
-            button1 = new Button();
-            comboBox1 = new ComboBox();
+            sourceTextBox = new RichTextBox();
+            translatedTextBox = new RichTextBox();
+            statusLabel = new Label();
+            translateButton = new Button();
+            translateLang = new ComboBox();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
-            comboBox2 = new ComboBox();
+            sourceLang = new ComboBox();
             label5 = new Label();
             SuspendLayout();
             // 
-            // richTextBox1
+            // sourceTextBox
             // 
-            richTextBox1.Location = new Point(114, 12);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(674, 196);
-            richTextBox1.TabIndex = 0;
-            richTextBox1.Text = "";
+            sourceTextBox.Location = new Point(114, 12);
+            sourceTextBox.Name = "sourceTextBox";
+            sourceTextBox.Size = new Size(674, 196);
+            sourceTextBox.TabIndex = 0;
+            sourceTextBox.Text = "";
             // 
-            // richTextBox2
+            // translatedTextBox
             // 
-            richTextBox2.Location = new Point(114, 214);
-            richTextBox2.Name = "richTextBox2";
-            richTextBox2.ReadOnly = true;
-            richTextBox2.Size = new Size(674, 224);
-            richTextBox2.TabIndex = 1;
-            richTextBox2.Text = "";
+            translatedTextBox.Location = new Point(114, 214);
+            translatedTextBox.Name = "translatedTextBox";
+            translatedTextBox.ReadOnly = true;
+            translatedTextBox.Size = new Size(674, 224);
+            translatedTextBox.TabIndex = 1;
+            translatedTextBox.Text = "";
             // 
-            // label1
+            // statusLabel
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(12, 399);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 15);
-            label1.TabIndex = 2;
-            label1.Text = "Durum :";
+            statusLabel.AutoSize = true;
+            statusLabel.Location = new Point(12, 399);
+            statusLabel.Name = "statusLabel";
+            statusLabel.Size = new Size(50, 15);
+            statusLabel.TabIndex = 2;
+            statusLabel.Text = "Durum :";
             // 
-            // button1
+            // translateButton
             // 
-            button1.Location = new Point(12, 373);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 3;
-            button1.Text = "Çevir";
-            button1.UseVisualStyleBackColor = true;
+            translateButton.Location = new Point(12, 373);
+            translateButton.Name = "translateButton";
+            translateButton.Size = new Size(75, 23);
+            translateButton.TabIndex = 3;
+            translateButton.Text = "Çevir";
+            translateButton.UseVisualStyleBackColor = true;
+            translateButton.Click += translateButton_Click;
             // 
-            // comboBox1
+            // translateLang
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(8, 344);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(100, 23);
-            comboBox1.TabIndex = 4;
+            translateLang.FormattingEnabled = true;
+            translateLang.Items.AddRange(new object[] { "Almanca", "Fransızca", "İngilizce", "İtalyanca", "Lehçe", "Türkçe" });
+            translateLang.Location = new Point(8, 344);
+            translateLang.Name = "translateLang";
+            translateLang.Size = new Size(100, 23);
+            translateLang.TabIndex = 4;
             // 
             // label2
             // 
@@ -110,13 +112,14 @@
             label4.TabIndex = 7;
             label4.Text = "Çevirilecek Dil : ";
             // 
-            // comboBox2
+            // sourceLang
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(8, 285);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(100, 23);
-            comboBox2.TabIndex = 8;
+            sourceLang.FormattingEnabled = true;
+            sourceLang.Items.AddRange(new object[] { "Almanca", "Fransızca", "İngilizce", "İtalyanca", "Lehçe", "Türkçe" });
+            sourceLang.Location = new Point(8, 285);
+            sourceLang.Name = "sourceLang";
+            sourceLang.Size = new Size(100, 23);
+            sourceLang.TabIndex = 8;
             // 
             // label5
             // 
@@ -133,32 +136,32 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(label5);
-            Controls.Add(comboBox2);
+            Controls.Add(sourceLang);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
-            Controls.Add(comboBox1);
-            Controls.Add(button1);
-            Controls.Add(label1);
-            Controls.Add(richTextBox2);
-            Controls.Add(richTextBox1);
+            Controls.Add(translateLang);
+            Controls.Add(translateButton);
+            Controls.Add(statusLabel);
+            Controls.Add(translatedTextBox);
+            Controls.Add(sourceTextBox);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Translator";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private RichTextBox richTextBox1;
-        private RichTextBox richTextBox2;
-        private Label label1;
-        private Button button1;
-        private ComboBox comboBox1;
+        private RichTextBox sourceTextBox;
+        private RichTextBox translatedTextBox;
+        private Label statusLabel;
+        private Button translateButton;
+        private ComboBox translateLang;
         private Label label2;
         private Label label3;
         private Label label4;
-        private ComboBox comboBox2;
+        private ComboBox sourceLang;
         private Label label5;
     }
 }
