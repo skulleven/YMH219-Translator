@@ -30,7 +30,6 @@
         {
             sourceTextBox = new RichTextBox();
             translatedTextBox = new RichTextBox();
-            statusLabel = new Label();
             translateButton = new Button();
             translateLang = new ComboBox();
             label2 = new Label();
@@ -56,15 +55,6 @@
             translatedTextBox.Size = new Size(674, 224);
             translatedTextBox.TabIndex = 1;
             translatedTextBox.Text = "";
-            // 
-            // statusLabel
-            // 
-            statusLabel.AutoSize = true;
-            statusLabel.Location = new Point(12, 399);
-            statusLabel.Name = "statusLabel";
-            statusLabel.Size = new Size(50, 15);
-            statusLabel.TabIndex = 2;
-            statusLabel.Text = "Durum :";
             // 
             // translateButton
             // 
@@ -142,7 +132,6 @@
             Controls.Add(label2);
             Controls.Add(translateLang);
             Controls.Add(translateButton);
-            Controls.Add(statusLabel);
             Controls.Add(translatedTextBox);
             Controls.Add(sourceTextBox);
             Name = "Form1";
@@ -155,7 +144,6 @@
 
         private RichTextBox sourceTextBox;
         private RichTextBox translatedTextBox;
-        private Label statusLabel;
         private Button translateButton;
         private ComboBox translateLang;
         private Label label2;
