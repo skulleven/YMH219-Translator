@@ -16,6 +16,32 @@ namespace Translator
             InitializeComponent();
 
         }
+        private string GetLanguageCode(int index)
+        {
+            string returnValue = null;
+            switch (index)
+            {
+                case 0:
+                    returnValue = "de";
+                    break;
+                case 1:
+                    returnValue = "fr";
+                    break;
+                case 2:
+                    returnValue = "en";
+                    break;
+                case 3:
+                    returnValue = "it";
+                    break;
+                case 4:
+                    returnValue = "pl";
+                    break;
+                case 5:
+                    returnValue = "tr";
+                    break;
+            }
+            return returnValue;
+        }
 
         private async void translateButton_Click(object sender, EventArgs e)
         {
@@ -36,64 +62,25 @@ namespace Translator
                 MessageBox.Show("Please enter text to translate.");
                 return;
             }
-            /*
-            Almanca
-            Fransızca
-            İngilizce
-            İtalyanca
-            Lehçe
-            Türkçe
-            */
-            switch (sourceLang.SelectedIndex)
-            {
-                case 0:
-                    sourceLangString = "de";
-                    break;
-                case 1:
-                    sourceLangString = "fr";
-                    break;
-                case 2:
-                    sourceLangString = "en";
-                    break;
-                case 3:
-                    sourceLangString = "it";
-                    break;
-                case 4:
-                    sourceLangString = "pl";
-                    break;
-                case 5:
-                    sourceLangString = "tr";
-                    break;
-            }
-            switch (translateLang.SelectedIndex)
-            {
-                case 0:
-                    translateLangString = "de";
-                    break;
-                case 1:
-                    translateLangString = "fr";
-                    break;
-                case 2:
-                    translateLangString = "en";
-                    break;
-                case 3:
-                    translateLangString = "it";
-                    break;
-                case 4:
-                    translateLangString = "pl";
-                    break;
-                case 5:
-                    translateLangString = "tr";
-                    break;
-            }
+            sourceLangString = GetLanguageCode(sourceLang.SelectedIndex);
+            translateLangString = GetLanguageCode(translateLang.SelectedIndex);
+
             if (sourceLangString == null || translateLangString == null)
             {
                 MessageBox.Show("An error occurred while processing the languages.");
                 return;
             }
+            
             string translatedText = await service.Translate(client, sourceTextBox.Text, sourceLangString, translateLangString);
-            translatedTextBox.Text = translatedText;
-
+            if (service.isSuccesful)
+            {
+                translatedTextBox.Text = translatedText;
+                service.isSuccesful = false;
+            }
+            else
+            {
+                MessageBox.Show("Bağlantıda sorun yaşandı. Lütfen tekrar deneyin.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
