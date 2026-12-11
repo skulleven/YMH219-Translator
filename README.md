@@ -20,6 +20,9 @@ Translator, MyMemory API kullanarak belirlenen diller arasında metin çevirisi 
 - API bağlantı hatalarında bilgilendirici hata mesajı gösterimi
 
 ## Ekran Görüntüleri
+<img width="789" height="473" alt="image" src="https://github.com/user-attachments/assets/9edf538f-4326-4365-869e-bd71056ebfa4" />
+<img width="792" height="464" alt="image" src="https://github.com/user-attachments/assets/24438bf3-5479-4bfa-84e2-272a5720f4ad" />
+
 
 ## Bilinen Sınırlamalar ve Geliştirme Notları
 
