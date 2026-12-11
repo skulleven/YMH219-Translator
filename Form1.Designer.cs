@@ -52,6 +52,7 @@
             // 
             richTextBox2.Location = new Point(114, 214);
             richTextBox2.Name = "richTextBox2";
+            richTextBox2.ReadOnly = true;
             richTextBox2.Size = new Size(674, 224);
             richTextBox2.TabIndex = 1;
             richTextBox2.Text = "";
